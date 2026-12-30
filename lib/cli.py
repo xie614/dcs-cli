@@ -213,6 +213,9 @@ def send_query(options):
             break
         elif tp == 'pagination':
             n_pages = msg['ResultPages']
+        elif tp == 'speedbump':
+            print('DCS error:', msg.get('Message') or 'query stopped', file=sys.stderr)
+            sys.exit(1)
         elif tp == 'error':
             if msg['ErrorType'] == 'invalidquery':
                 print('DCS error: invalid query', file=sys.stderr)
